@@ -79,7 +79,7 @@
     <li><a href="#import">Importing bank CSV files</a></li>
     <li><a href="#mapping">Mapping a new CSV format</a></li>
     <li><a href="#categories">Categories</a></li>
-    <li><a href="#rules">Categorizing: rules, unmapped transactions and overrides</a></li>
+    <li><a href="#rules">Categorizing: rules, unmapped transactions, overrides and transfers</a></li>
     <li><a href="#transactions">Working with transactions</a></li>
     <li><a href="#dashboard">The dashboard</a></li>
     <li><a href="#analytics">Analytics</a></li>
@@ -253,7 +253,7 @@
 </section>
 
 <section class="chapter" id="rules">
-  <h2>7. Categorizing: rules, unmapped transactions and overrides</h2>
+  <h2>7. Categorizing: rules, unmapped transactions, overrides and transfers</h2>
   <p>A <b>rule</b> says: when a transaction's description contains (or starts with, equals, or
     matches a pattern) some text, put it in this category. Rules apply to past transactions and to
     every future import.</p>
@@ -283,6 +283,25 @@
   <p>On the Transactions page, choosing a category for a single transaction sets a <b>manual
     override</b> (marked ✋). Rules never change it. Choose <i>Automatic</i> to go back to the rule
     result.</p>
+  <h3>The Transfers tab</h3>
+  <p>Paying the credit card from chequing appears twice: money out of chequing and the same
+    amount into the card. Give both halves a <b>Transfer</b> category (any subcategory) and they
+    are left out of spending, income and budgets, while still counting in each account's
+    balance. The Transfers tab checks that every transfer has its other half:</p>
+  <figure><img src="images/transfers.png" alt="Transfers tab"></figure>
+  <ul>
+    <li><b>Suggested pairs</b> have exactly opposite amounts in two different accounts, at most
+      5 days apart. Check them and press <b>Link</b>, or <b>Link all</b>. Linking gives an
+      uncategorized half the same Transfer category.</li>
+    <li><b>Transfers without a partner</b> need fixing. Import the other account's file, pick a
+      partner up to 31 days away from the list, or, if the money really left your accounts (for
+      example to an account FinTrack doesn't track), <b>Recategorize</b> it as spending or
+      income.</li>
+    <li><b>Pairs that no longer cancel out</b> are linked pairs where one half was later given a
+      non-transfer category. Set it back to a transfer, or <b>Unlink</b> the pair.</li>
+  </ul>
+  <p>A transaction's details page shows its <i>Other half</i>, and the dashboard warns while any
+    transfer needs checking.</p>
 </section>
 
 <section class="chapter" id="transactions">

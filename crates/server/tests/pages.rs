@@ -24,6 +24,7 @@ async fn every_page_renders() {
         "/import",
         "/categorize",
         "/categorize/rules",
+        "/categorize/transfers",
         "/categorize/rules?test=STARBUCKS&amount=-5",
         "/categorize/rules/new?pattern=SHELL",
         "/categories",

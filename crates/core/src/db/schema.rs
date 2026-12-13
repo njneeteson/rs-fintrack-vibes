@@ -110,8 +110,18 @@ CREATE TABLE mortgage_rate_changes (
 );
 "#;
 
+/// The two halves of an internal transfer. The negative half is `out_id`, so a
+/// transaction can belong to one pair only.
+const V2: &str = r#"
+CREATE TABLE transfer_links (
+    out_id INTEGER NOT NULL UNIQUE REFERENCES transactions(id) ON DELETE CASCADE,
+    in_id  INTEGER NOT NULL UNIQUE REFERENCES transactions(id) ON DELETE CASCADE,
+    PRIMARY KEY (out_id, in_id)
+);
+"#;
+
 /// Ordered migrations; index + 1 is the resulting schema version.
-const MIGRATIONS: &[&str] = &[V1];
+const MIGRATIONS: &[&str] = &[V1, V2];
 
 pub fn migrate(conn: &mut Connection) -> rusqlite::Result<()> {
     conn.pragma_update(None, "foreign_keys", true)?;

@@ -52,6 +52,17 @@ pub mod tips {
         it alone. Choose 'Automatic' to go back to the rule result.";
     pub const REAPPLY: &str = "Re-runs every rule over every transaction. Only automatic \
         categories change; manual overrides are kept.";
+    pub const TRANSFERS: &str = "Every transfer should have a matching half in another of your \
+        accounts: the same amount, the other sign, usually within a few days. Linked pairs add \
+        up to zero and are left out of spending and income.";
+    pub const TRANSFER_SUGGESTED: &str = "Unlinked transfers with an exactly opposite amount in \
+        another account within a few days. Link them after checking they are the same move.";
+    pub const TRANSFER_UNMATCHED: &str = "Transfers with no other half. Import the other \
+        account, link a transaction from further away, or, if the money left your accounts for \
+        good, give it a spending or income category instead.";
+    pub const TRANSFER_BROKEN: &str = "Linked pairs where one half has since been given a \
+        non-transfer category, so the pair no longer cancels out. Unlink it, or set the \
+        category back to a transfer.";
 
     // Categories / accounts
     pub const CATEGORY_KIND: &str = "Expense and Income categories feed the analytics. Transfer \
@@ -177,6 +188,24 @@ pub const TOPICS: &[Topic] = &[
             Overrides: on the Transactions page, choosing a category for a transaction sets a \
             manual override that rules never change. Choose 'Automatic' to remove it. \
             Overridden transactions show a ✋ marker.",
+    },
+    Topic {
+        title: "Transfers between your accounts",
+        body: "A transfer, such as paying the credit card from chequing, appears twice: money \
+            out of one account and the same amount into another. Give both halves a Transfer \
+            category (any subcategory) and they are left out of spending, income and budgets. \
+            They still count in each account's balance.\n\n\
+            Categorize ▸ Transfers checks that every transfer has its other half. Suggested \
+            pairs have exactly opposite amounts in different accounts within a few days: Link \
+            them one at a time or all at once. Linking also gives an uncategorized half the \
+            same Transfer category.\n\n\
+            A transfer without a partner is listed as unmatched. Import the other account, \
+            link a transaction from further away, or, if the money really left your accounts \
+            (for example to an account the app doesn't track), give it a spending or income \
+            category instead. Linked pairs whose half later gets a non-transfer category are \
+            listed too, because they no longer cancel out.\n\n\
+            A transaction's details page shows its other half. The dashboard warns while any \
+            transfer needs checking.",
     },
     Topic {
         title: "Transactions",

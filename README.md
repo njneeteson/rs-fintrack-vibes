@@ -55,6 +55,9 @@ is in the app under **Help**.
 - An *Unmapped* view that groups uncategorized transactions by payee:
   create a rule from a group, or assign a category once.
 - A manual override for any single transaction, which rules never change.
+- A *Transfers* check that every transfer has its other half in another
+  account (same amount, opposite sign). Close matches are suggested and linked
+  with one click; unmatched transfers are flagged on the dashboard.
 
 **Understand**
 - Dashboard: this month's income, spending, net and savings rate; spending
@@ -393,6 +396,14 @@ otherwise the rule result. Rules are sorted by
 `(priority, id)`. Text matching ignores case and extra spaces, and regex rules are
 case-insensitive. Rules are re-applied after every rule change and import; only
 the automatic category changes.
+
+**Transfers.** Linked pairs are stored in `transfer_links` (out half, in half;
+each transaction in at most one pair, removed with either transaction). Two
+transactions can be linked when their amounts are equal and opposite, non-zero,
+in different accounts. Suggestions are unlinked pairs at most 5 days apart where
+both halves are transfers or uncategorized, chosen closest first so each
+transaction joins one pair. Linking gives a non-transfer half the other half's
+category.
 
 **Analytics.** Transfer categories are excluded. Spending is −amount for
 Expense categories (refunds reduce it); income is the amount. Uncategorized

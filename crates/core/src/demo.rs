@@ -377,6 +377,23 @@ fn rules(db: &Database) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// Link every suggested transfer pair except the newest, which is left for the
+/// user to confirm. The TFSA contributions go to an account the demo doesn't
+/// track, so they stay unmatched.
+fn link_card_payments(db: &Database) -> anyhow::Result<()> {
+    let txns = db.transactions()?;
+    let cats = CategoryTree::new(db.categories()?);
+    let review = crate::transfers::review(&txns, &cats, &[]);
+    let pairs: Vec<(i64, i64)> = review
+        .suggested
+        .iter()
+        .skip(1)
+        .map(|p| (p.out.id, p.into.id))
+        .collect();
+    db.link_transfers(&pairs)?;
+    Ok(())
+}
+
 /// Locations of a generated demo.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Demo {
@@ -445,6 +462,7 @@ pub fn generate_at(database: &Path, sample_csvs: &Path) -> anyhow::Result<Demo> 
         import(&db, &csv_dir.join(f))?;
     }
     rules(&db)?;
+    link_card_payments(&db)?;
 
     let mortgage_start = NaiveDate::from_ymd_opt(end.year() - 3, 6, 1).context("date")?;
     let id = db.save_mortgage(&Mortgage {
@@ -496,6 +514,21 @@ mod tests {
         assert!(txns.iter().filter(|t| t.category_id().is_some()).count() > txns.len() / 2);
         assert_eq!(db.accounts().unwrap().len(), 2);
         assert_eq!(db.mortgages().unwrap().len(), 1);
+        let cats = crate::model::CategoryTree::new(db.categories().unwrap());
+        let links = db.transfer_links().unwrap();
+        let review = crate::transfers::review(&txns, &cats, &links);
+        assert!(review.linked.len() > 12, "monthly card payments are linked");
+        assert_eq!(review.suggested.len(), 1, "the newest is left to confirm");
+        assert!(review.broken.is_empty());
+        // Unmatched: the TFSA contributions (untracked account) and at most one
+        // card payment whose chequing half predates the chequing history.
+        let other: Vec<_> = review
+            .unmatched
+            .iter()
+            .filter(|t| !t.description.contains("TFSA"))
+            .map(|t| (t.date, &t.description))
+            .collect();
+        assert!(other.len() <= 1, "{other:?}");
         assert!(demo.sample_csvs.join("bmo-mastercard.csv").is_file());
     }
 }

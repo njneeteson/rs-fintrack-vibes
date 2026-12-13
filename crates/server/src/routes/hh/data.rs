@@ -3,6 +3,7 @@
 use fintrack_core::analytics::{DateRange, Lookup};
 use fintrack_core::db::Database;
 use fintrack_core::model::{Account, Budget, CategoryTree, Rule, Transaction};
+use fintrack_core::transfers::{TransferLink, TransferReview, review};
 
 pub struct Data {
     /// Newest first.
@@ -11,6 +12,7 @@ pub struct Data {
     pub accounts: Vec<Account>,
     pub rules: Vec<Rule>,
     pub budgets: Vec<Budget>,
+    pub links: Vec<TransferLink>,
 }
 
 impl Data {
@@ -21,6 +23,7 @@ impl Data {
             accounts: db.accounts()?,
             rules: db.rules()?,
             budgets: db.budgets()?,
+            links: db.transfer_links()?,
         })
     }
 
@@ -44,6 +47,11 @@ impl Data {
 
     pub fn uncategorized(&self) -> usize {
         self.txns.iter().filter(|t| t.is_uncategorized()).count()
+    }
+
+    /// Every transfer, sorted by what still needs checking.
+    pub fn transfers(&self) -> TransferReview<'_> {
+        review(&self.txns, &self.cats, &self.links)
     }
 }
 

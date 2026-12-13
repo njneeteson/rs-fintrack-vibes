@@ -8,7 +8,7 @@ use crate::error::AppResult;
 use crate::extract::HhCtx;
 use crate::views::charts::{BarItem, Color, bar_list, figure};
 use crate::views::components::{card, empty, heading, link_button, notice, stat_tile};
-use crate::views::format::{change, money, money_whole, pct, short_date, whole_plain};
+use crate::views::format::{change, money, money_whole, pct, plural, short_date, whole_plain};
 use crate::views::{Nav, Page, hh_page};
 use chrono::{Days, Months};
 use fintrack_core::analytics::balances::balance_on;
@@ -178,6 +178,7 @@ pub async fn show(h: HhCtx) -> AppResult<Page> {
     let this = DateRange::new(month.start, today);
     let last = DateRange::new(month.prev().start, month.prev().last_day());
     let unmapped = data.uncategorized();
+    let to_check = data.transfers().to_check();
     let body = html! {
         (heading(&h.hh.info.name, &format!("This month: {}", month.label()), html! {}))
         @if data.txns.is_empty() {
@@ -188,6 +189,13 @@ pub async fn show(h: HhCtx) -> AppResult<Page> {
                 (notice("warn", html! {
                     (unmapped) " transactions are uncategorized. "
                     a href=(h.at("/categorize")) { "Categorize now" }
+                }))
+            }
+            @if to_check > 0 {
+                (notice("warn", html! {
+                    (plural(to_check, "transfer needs", "transfers need"))
+                    " checking against the other account. "
+                    a href=(h.at("/categorize/transfers")) { "Review transfers" }
                 }))
             }
             div class="grid" {

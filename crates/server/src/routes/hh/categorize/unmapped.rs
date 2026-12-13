@@ -1,6 +1,6 @@
 //! Uncategorized transactions grouped by payee: create a rule, or assign once.
 
-use super::{UNMAPPED, header};
+use super::{Tab, header};
 use crate::error::AppResult;
 use crate::extract::{EditCtx, HhCtx};
 use crate::flash;
@@ -111,7 +111,7 @@ pub async fn show(h: HhCtx, Query(f): Query<Filter>) -> AppResult<Page> {
         .collect();
     let as_list = TxnQuery::uncategorized().href(&h);
     let body = html! {
-        (header(&h, &data, UNMAPPED))
+        (header(&h, &data, Tab::Unmapped))
         form method="get" action=(h.at("/categorize")) class="toolbar" {
             input type="search" name="q" value=(f.q) placeholder="Filter payees…"
                 aria-label="Filter payees";

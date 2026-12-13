@@ -1,6 +1,6 @@
 //! The list of mapping rules, plus a tester ("which rule would catch this?").
 
-use super::{RULES, header};
+use super::{Tab, header};
 use crate::error::{AppError, AppResult};
 use crate::extract::{EditCtx, HhCtx};
 use crate::flash;
@@ -118,7 +118,7 @@ pub async fn show(h: HhCtx, Query(q): Query<RulesQuery>) -> AppResult<Page> {
         })
         .collect();
     let body = html! {
-        (header(&h, &data, RULES))
+        (header(&h, &data, Tab::Rules))
         @for (id, err) in &engine.errors {
             (notice("error", html! { "Rule #" (id) " is skipped because it's invalid: " (err) }))
         }

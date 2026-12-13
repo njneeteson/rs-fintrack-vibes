@@ -21,6 +21,7 @@ mod schema;
 mod seed;
 mod sql;
 mod transactions;
+mod transfers;
 
 pub use imports::{ImportRecord, ImportSummary};
 

@@ -194,7 +194,9 @@ main.narrow {
 
 @media (max-width: 760px) {
   .shell {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) lets wide tables scroll inside their card instead of
+       widening the page. */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidenav {
