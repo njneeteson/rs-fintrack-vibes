@@ -468,6 +468,7 @@ pub fn generate_at(database: &Path, sample_csvs: &Path) -> anyhow::Result<Demo> 
     let id = db.save_mortgage(&Mortgage {
         name: "Home mortgage".into(),
         principal: Money::from_dollars(540_000.0),
+        property_value: Some(Money::from_dollars(780_000.0)),
         annual_rate_pct: 4.89,
         amortization_months: 300,
         start_date: mortgage_start,

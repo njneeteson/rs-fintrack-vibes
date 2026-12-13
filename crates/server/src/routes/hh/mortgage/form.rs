@@ -31,6 +31,7 @@ fn details(h: &HhCtx, m: &Mortgage) -> Markup {
         date_text(m.start_date + chrono::Months::new(m.term_months))
     );
     let override_value = m.payment_override.map(|p| p.to_plain()).unwrap_or_default();
+    let property_value = m.property_value.map(|p| p.to_plain()).unwrap_or_default();
     let ro = !h.hh.can_edit();
     html! {
         form method="post" action=(h.at(&format!("/mortgage/{}", m.id))) class="form-grid" {
@@ -50,6 +51,8 @@ fn details(h: &HhCtx, m: &Mortgage) -> Markup {
                 (field("Payment override", tips::MORTGAGE_OVERRIDE,
                     text_input("payment_override", &override_value)))
                 (field(&renewal, "", number_input("term", m.term_months, ("1", "120"), "1")))
+                (field("Property value", tips::PROPERTY_VALUE,
+                    text_input("property_value", &property_value)))
                 (field("Notes", "", html! { textarea name="notes" rows="2" { (m.notes) } }))
             }
             p class="muted" {
@@ -161,6 +164,8 @@ pub struct DetailsForm {
     term: String,
     #[serde(default)]
     notes: String,
+    #[serde(default)]
+    property_value: String,
 }
 
 pub async fn save_details(
@@ -182,6 +187,7 @@ pub async fn save_details(
             .filter(|p| p.cents() > 0),
         term_months: number::<u32>(&f.term, "Term")?.max(1),
         notes: f.notes.trim().to_string(),
+        property_value: opt_money(&f.property_value, "Property value")?.filter(|v| v.cents() > 0),
     };
     h.hh.run(move |db| db.save_mortgage(&m)).await?;
     Ok(flash::info(&h.st, &back(&h, id), "Mortgage saved."))

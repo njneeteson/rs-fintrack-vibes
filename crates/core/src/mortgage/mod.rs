@@ -1,6 +1,7 @@
 //! Mortgage projections: amortization, progress to date, and scenario comparison.
 
 pub mod amortization;
+pub mod equity;
 
 pub use amortization::{Scenario, Schedule, ScheduleRow, build_schedule, regular_payment};
 

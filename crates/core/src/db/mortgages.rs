@@ -8,8 +8,8 @@ impl Database {
     pub fn mortgages(&self) -> anyhow::Result<Vec<Mortgage>> {
         self.query_all(
             "SELECT id, name, principal, annual_rate, amortization_months, start_date, frequency, \
-                payment_override,
-                    term_months, notes FROM mortgages ORDER BY name COLLATE NOCASE",
+                payment_override, term_months, notes, property_value
+             FROM mortgages ORDER BY name COLLATE NOCASE",
             [],
             |r| {
                 Ok(Mortgage {
@@ -23,6 +23,7 @@ impl Database {
                     payment_override: r.get(7)?,
                     term_months: r.get(8)?,
                     notes: r.get(9)?,
+                    property_value: r.get(10)?,
                 })
             },
         )
@@ -44,21 +45,22 @@ impl Database {
             m.payment_override,
             m.term_months,
             m.notes,
+            m.property_value,
             m.id
         ];
         if m.id == 0 {
             self.conn.execute(
                 "INSERT INTO mortgages (name, principal, annual_rate, amortization_months, \
-                    start_date, frequency,
-                 payment_override, term_months, notes) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-                &p[..9],
+                    start_date, frequency, payment_override, term_months, notes, property_value)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                &p[..10],
             )?;
             Ok(self.conn.last_insert_rowid())
         } else {
             self.conn.execute(
                 "UPDATE mortgages SET name=?1, principal=?2, annual_rate=?3, \
-                    amortization_months=?4, start_date=?5,
-                 frequency=?6, payment_override=?7, term_months=?8, notes=?9 WHERE id=?10",
+                    amortization_months=?4, start_date=?5, frequency=?6, payment_override=?7, \
+                    term_months=?8, notes=?9, property_value=?10 WHERE id=?11",
                 p,
             )?;
             Ok(m.id)
@@ -177,6 +179,11 @@ mod tests {
         .unwrap();
         assert_eq!(db.prepayments(id).unwrap()[0].note, "bonus");
         assert_eq!(db.rate_changes(id).unwrap()[0].annual_rate_pct, 3.9);
+        let mut m = db.mortgages().unwrap().remove(0);
+        assert_eq!(m.property_value, None);
+        m.property_value = Some(Money::from_dollars(750_000.0));
+        db.save_mortgage(&m).unwrap();
+        assert_eq!(db.mortgages().unwrap()[0], m);
         db.delete_mortgage(id).unwrap();
         assert!(db.prepayments(id).unwrap().is_empty());
     }

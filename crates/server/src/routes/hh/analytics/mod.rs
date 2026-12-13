@@ -20,6 +20,7 @@ use axum::extract::{Path, Query};
 use axum::response::Response;
 use axum::routing::get;
 use controls::Controls;
+use fintrack_core::mortgage::equity::holdings;
 use fintrack_core::str_enum;
 use maud::{Markup, html};
 
@@ -67,6 +68,10 @@ async fn show(
 ) -> AppResult<Page> {
     let tab = Tab::from_key(&tab).ok_or(AppError::NotFound)?;
     let data = h.hh.run(Data::load).await?;
+    let holdings = match tab {
+        Tab::Balances => h.hh.run(holdings).await?,
+        _ => Vec::new(),
+    };
     let range = c.date_range(&data);
     let content = match tab {
         Tab::CashFlow => cash_flow::view(&h, &data, &c, range),
@@ -74,7 +79,7 @@ async fn show(
         Tab::Trends => trends::view(&h, &data, &c, range),
         Tab::Payees => payees::view(&h, &data, &c, range),
         Tab::Recurring => recurring::view(&data),
-        Tab::Balances => balances::view(&data, &c, range),
+        Tab::Balances => balances::view(&h, &data, &holdings, &c, range),
     };
     let body = html! {
         (heading("Analytics", INTRO, html! {}))

@@ -100,6 +100,9 @@ pub mod tips {
         (weekly) of the monthly payment, which pays the mortgage off years sooner.";
     pub const MORTGAGE_OVERRIDE: &str = "Leave empty to use the calculated payment. Enter your \
         actual payment if your lender's figure differs or you pay extra every time.";
+    pub const PROPERTY_VALUE: &str = "Optional: what the home is worth today, your best estimate. \
+        Net worth then counts your equity (this value minus the balance owed). Left empty, only \
+        the mortgage debt is counted.";
     pub const MORTGAGE_START: &str = "Date the mortgage was funded. The first payment is one \
         payment period later.";
     pub const PREPAYMENT: &str = "Lump-sum payments against principal. They shorten the \
@@ -224,7 +227,8 @@ pub const TOPICS: &[Topic] = &[
             stacked spending (or income) per period, a ranking for the whole range, and a pivot \
             table; click a name to see its transactions. Trends: one group over time with its \
             average. Payees: the largest payees. Recurring: detected subscriptions and bills. \
-            Balances: account balances and net worth over time.\n\n\
+            Balances: account balances and net worth over time, including home equity \
+            (property value less mortgage balance).\n\n\
             Transfers are excluded from income and spending. Uncategorized transactions count \
             as spending or income by their sign.\n\n\
             Charts: hover a bar or point to see every series at that period; click it to open \
@@ -251,6 +255,9 @@ pub const TOPICS: &[Topic] = &[
             payoff date, total interest and interest saved compared with the baseline (no \
             prepayments). Exclude a prepayment to compare scenarios. 'Extra per payment' \
             explores raising every payment without saving anything.\n\n\
+            Property value: your estimate of what the home is worth. Net worth on the \
+            Analytics page then counts your equity, the value less the balance owed; left \
+            empty, only the debt is counted.\n\n\
             Rate changes: add the new rate at each renewal; the payment is recalculated over \
             the remaining amortization.",
     },

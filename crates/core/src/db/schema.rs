@@ -120,8 +120,11 @@ CREATE TABLE transfer_links (
 );
 "#;
 
+/// The estimated value of a mortgaged property, for net worth.
+const V3: &str = "ALTER TABLE mortgages ADD COLUMN property_value INTEGER;";
+
 /// Ordered migrations; index + 1 is the resulting schema version.
-const MIGRATIONS: &[&str] = &[V1, V2];
+const MIGRATIONS: &[&str] = &[V1, V2, V3];
 
 pub fn migrate(conn: &mut Connection) -> rusqlite::Result<()> {
     conn.pragma_update(None, "foreign_keys", true)?;

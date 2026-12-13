@@ -65,11 +65,13 @@ is in the app under **Help**.
 - Analytics with weekly / monthly / quarterly / annual periods, grouped by
   top-level category, subcategory, account or payee: cash flow, stacked
   breakdown with pivot table, trends, top payees, detected subscriptions,
-  balances and net worth. Click any group to see its transactions.
+  balances and net worth (including home equity). Click any group to see its
+  transactions.
 - Budgets per category with on-track / close / over status.
 - Mortgage tracker with Canadian semi-annual compounding, prepayments
   (date and amount), rate changes at renewal, a what-if extra payment, and
-  baseline-vs-prepayment comparison of payoff date and interest.
+  baseline-vs-prepayment comparison of payoff date and interest. An optional
+  property value adds the home equity to net worth.
 
 **Share safely**
 - Local accounts: **admins** manage people and households; **users** see only

@@ -50,6 +50,9 @@ pub struct Mortgage {
     /// Length of the current term (informational; renewal date).
     pub term_months: u32,
     pub notes: String,
+    /// Current estimate of what the property is worth. Net worth counts the
+    /// equity (this minus the balance owed); without it, only the debt.
+    pub property_value: Option<Money>,
 }
 
 impl Default for Mortgage {
@@ -65,6 +68,7 @@ impl Default for Mortgage {
             payment_override: None,
             term_months: 60,
             notes: String::new(),
+            property_value: None,
         }
     }
 }

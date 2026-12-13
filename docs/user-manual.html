@@ -363,7 +363,8 @@
     <tr><td>Payees</td><td>The largest payees by total, with count, average and last date.</td></tr>
     <tr><td>Recurring</td><td>Detected subscriptions and bills (regular interval and consistent
       amount) with their monthly and yearly cost.</td></tr>
-    <tr><td>Balances &amp; net worth</td><td>Account balances over time and their total.</td></tr>
+    <tr><td>Balances &amp; net worth</td><td>Account balances over time, and net worth including
+      home equity (property value less mortgage balance).</td></tr>
   </table>
   <figure><img src="images/analytics-breakdown.png" alt="Breakdown tab"></figure>
   <p class="small">Transfers are always excluded. Uncategorized transactions count as spending
@@ -395,6 +396,9 @@
       scenarios without deleting it.</li>
     <li>Add a <b>rate change</b> at each renewal; the payment is recalculated over the remaining
       amortization.</li>
+    <li>Optionally enter the <b>property value</b>, your estimate of what the home is worth.
+      Net worth (Analytics ▸ Balances &amp; net worth) then counts your equity: the value less
+      the balance owed according to the schedule. Left empty, only the debt is counted.</li>
   </ol>
   <p><b>Progress today</b> shows the balance, principal and interest paid so far.
     <b>Projection</b> compares the <i>baseline</i> (no prepayments) with your prepayments: payoff
