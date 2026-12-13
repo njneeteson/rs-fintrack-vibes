@@ -33,17 +33,23 @@ async fn upload_review_commit_and_dedupe() {
         "guess should read both rows"
     );
 
-    // Save the guessed mapping as a format.
+    // Save the guessed mapping as a format. A single memo column arrives as one
+    // value, not a list, and must still be accepted.
     let form = [
         ("edited", "1"),
         ("name", "My bank"),
         ("header_row", "0"),
         ("date_column", "0"),
         ("description_column", "1"),
+        ("memo", "2"),
         ("amount_mode", "single"),
         ("amount_column", "2"),
         ("action", "save"),
     ];
+    let preview = format!("{mapping}?edited=1&memo=2");
+    assert_eq!(app.get(&preview).await.status, StatusCode::OK);
+    let preview = format!("{mapping}?edited=1&memo=1&memo=2");
+    assert_eq!(app.get(&preview).await.status, StatusCode::OK);
     let review = app.post(&mapping, &form).await.redirect().to_string();
     let id = review.rsplit('/').next().unwrap().to_string();
 

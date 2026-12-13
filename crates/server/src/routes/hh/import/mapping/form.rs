@@ -24,6 +24,7 @@ pub struct MappingForm {
     pub date_column: String,
     pub date_format: String,
     pub description_column: String,
+    #[serde(deserialize_with = "one_or_many")]
     pub memo: Vec<String>,
     pub amount_mode: String,
     pub amount_column: String,
@@ -36,6 +37,21 @@ pub struct MappingForm {
     pub balance_column: String,
     pub skip_column: String,
     pub skip_contains: String,
+}
+
+/// Accept a repeated field given once or many times. A single `memo=3` reaches a
+/// `#[serde(flatten)]`ed form as a plain string rather than a one-item list.
+fn one_or_many<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<String>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum OneOrMany {
+        One(String),
+        Many(Vec<String>),
+    }
+    Ok(match OneOrMany::deserialize(d)? {
+        OneOrMany::One(s) => vec![s],
+        OneOrMany::Many(v) => v,
+    })
 }
 
 fn idx(s: &str) -> Option<usize> {
